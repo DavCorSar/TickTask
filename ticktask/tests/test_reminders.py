@@ -122,7 +122,14 @@ def test_old_event_outside_catchup_window(sent_messages):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
-    "days, phrase", [(1, "tomorrow"), (3, "in 3 days"), (7, "in 1 week")]
+    "days, phrase",
+    [
+        (1, "tomorrow"),
+        (3, "in 3 days"),
+        (7, "in 1 week"),
+        (15, "in 15 days"),
+        (30, "in 1 month"),
+    ],
 )
 def test_day_ahead_reminder_fires_once(sent_messages, days, phrase):
     """An 'N days before' reminder fires when its instant passes, only once."""

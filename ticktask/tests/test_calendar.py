@@ -407,7 +407,7 @@ def test_create_event_defaults_to_no_reminder_days():
 
 @pytest.mark.django_db
 def test_create_event_rejects_invalid_reminder_days():
-    """Only 1, 3 and 7 days are accepted."""
+    """Only 1, 3, 7, 15 and 30 days are accepted."""
     user = make_user()
     start = datetime(2026, 7, 1, 9, 0, tzinfo=timezone.utc)
 
