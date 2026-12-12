@@ -145,8 +145,9 @@ class CalendarEvent(models.Model):
         (MONTHLY, "Monthly"),
         (YEARLY, "Yearly"),
     ]
-    # Allowed values for ``reminder_days_before``: 1 day, 3 days and 1 week.
-    REMINDER_DAYS_CHOICES = (1, 3, 7)
+    # Allowed values for ``reminder_days_before``: 1 day, 3 days, 1 week, 15
+    # days and 1 month (30 days).
+    REMINDER_DAYS_CHOICES = (1, 3, 7, 15, 30)
 
     user = models.ForeignKey(
         User, on_delete=models.CASCADE, related_name="calendar_events"

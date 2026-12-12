@@ -138,6 +138,8 @@
     { value: 1, label: "1 day before" },
     { value: 3, label: "3 days before" },
     { value: 7, label: "1 week before" },
+    { value: 15, label: "15 days before" },
+    { value: 30, label: "1 month before" },
   ];
 
   const title = ref("");

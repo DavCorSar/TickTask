@@ -45,8 +45,8 @@ def send_due_event_reminders():
     """
     Sends Telegram reminders for calendar events of users who have it enabled
     and connected: one ``X`` minutes before each occurrence, one at its start,
-    and — per event — any day-ahead heads-ups (``reminder_days_before``: 1, 3 or
-    7 days before, same local time). Recurring events are reminded per
+    and — per event — any day-ahead heads-ups (``reminder_days_before``: 1, 3, 7,
+    15 or 30 days before, same local time). Recurring events are reminded per
     occurrence; each (occurrence, kind) reminder is sent at most once (tracked
     by ``SentReminder``).
     """
@@ -153,7 +153,9 @@ def _reminder_text(event, config, kind, occurrence=None) -> str:
         return f'⏰ Reminder: "{event.title}" starts in {minutes} {unit}.'
     if kind.startswith("days-"):
         days = int(kind.removeprefix("days-"))
-        if days == 7:
+        if days == 30:
+            ahead = "in 1 month"
+        elif days == 7:
             ahead = "in 1 week"
         elif days == 1:
             ahead = "tomorrow"
